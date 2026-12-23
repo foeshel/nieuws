@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Foeshel · Newsletter</title><link rel="stylesheet" href="../stijl.css">
+</head><body><div class="f" id="vak">
+<div class="k">Newsletter · News from the Void</div>
+<h1>Never the same <em>twice</em>.</h1>
+<p>New drawings, prints and markets, straight to your inbox. A few times a year. Never spam.</p>
+<form id="form" novalidate>
+  <label for="naam">Name</label>
+  <input type="text" id="naam" autocomplete="name" maxlength="80">
+  <label for="email">Email</label>
+  <input type="email" id="email" autocomplete="email" maxlength="120" required aria-describedby="fout">
+  <div class="val" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+  <p class="ok" id="tst">With "Yes, sign me up" you'll receive the Foeshel newsletter, a few times a year.</p>
+  <button type="submit" id="knop">Yes, sign me up</button>
+  <div class="klein" id="tst2">Unsubscribe with one click at the bottom of every email · <a href="https://www.foeshel.com/privacy" target="_top">foeshel.com/privacy</a></div>
+  <div class="fout" id="fout" aria-live="polite"></div>
+</form>
+<noscript><p>This form needs JavaScript. Email <a href="mailto:foeshel.news@gmail.com">foeshel.news@gmail.com</a> to sign up.</p></noscript>
+</div>
+<script>
+(function(){
+  var SCRIPT = 'https://script.google.com/macros/s/AKfycbw3mjRVZ1tMgSo-3yJUe6dy2BPkvvN6A77fDjMJZ68hSKrh7eYsHS-bA8dCXo3UpI03WA/exec';
+  var start = Date.now();
+  var f = document.getElementById('form'), fout = document.getElementById('fout'), knop = document.getElementById('knop');
+  function g(id){ return document.getElementById(id).value.trim(); }
+  document.getElementById('email').addEventListener('input', function(){ fout.textContent = ''; });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var mail = g('email');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { fout.textContent = 'Please fill in a valid email address.'; return; }
+    knop.disabled = true; knop.textContent = 'One moment…'; fout.textContent = '';
+    var tekst = '[en][website] ' + document.getElementById('tst').textContent + ' ' + document.getElementById('tst2').textContent;
+    fetch(SCRIPT, { method: 'POST', credentials: 'omit', body: JSON.stringify({
+      actie: 'aanmelden', naam: g('naam'), email: mail, website: g('website'), duur: Date.now() - start, toestemmingstekst: tekst }) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if (r && r.ok) {
+          document.getElementById('vak').innerHTML = '<div class="k">Newsletter · News from the Void</div>' +
+            '<h1>Almost <em>there</em>.</h1><p>I sent you an email. Tap the button in it to confirm, and you are on the list.</p>' +
+            '<p class="ok">Nothing in your inbox after a few minutes? Check your spam folder.</p>';
+        } else {
+          knop.disabled = false; knop.textContent = 'Yes, sign me up';
+          fout.textContent = r && r.fout === 'druk' ? 'Lots of sign-ups right now. Please try again in an hour.' :
+                             r && r.fout === 'email' ? 'Please fill in a valid email address.' : 'Something went wrong. Please try again.';
+        }
+      })
+      .catch(function(){ knop.disabled = false; knop.textContent = 'Yes, sign me up'; fout.textContent = 'Something went wrong. Please try again.'; });
+  });
+})();
+</script>
+</body></html>

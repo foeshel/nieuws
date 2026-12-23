@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Foeshel · Confirm</title><link rel="stylesheet" href="../stijl.css">
+</head><body><div class="w">
+<div class="k">News from the Void</div>
+<h1 id="t">One moment…</h1>
+<p id="p"><noscript>This page needs JavaScript. Email <a href="mailto:foeshel.news@gmail.com">foeshel.news@gmail.com</a> and I will add you myself.</noscript></p>
+<div id="extra"></div>
+<small>Foeshel · Kevin Lauryssen · Antwerp · BE 0511.969.562 · <a href="https://www.foeshel.com/privacy">Privacy</a></small>
+</div>
+<script>
+(function(){
+  var SCRIPT = 'https://script.google.com/macros/s/AKfycbw3mjRVZ1tMgSo-3yJUe6dy2BPkvvN6A77fDjMJZ68hSKrh7eYsHS-bA8dCXo3UpI03WA/exec';
+  var code = new URLSearchParams(location.search).get('c') || '';
+  function zet(t, p, x){ document.getElementById('t').innerHTML = t; document.getElementById('p').innerHTML = p; document.getElementById('extra').innerHTML = x || ''; }
+  var verder = '<a class="knop" href="https://www.foeshel.com">Visit foeshel.com &rarr;</a>';
+  function fout(){ zet('This link has <em>expired</em>.', 'Maybe you already confirmed, or the link is older than a week. You can sign up again on <a href="https://www.foeshel.com/newsletter">foeshel.com/newsletter</a>.'); }
+  if (!/^[A-Za-z0-9]+$/.test(code)) { fout(); return; }
+  fetch(SCRIPT, { method: 'POST', credentials: 'omit', body: JSON.stringify({ actie: 'bevestig', code: code }) })
+    .then(function(r){ return r.json(); })
+    .then(function(r){
+      if (r && r.ok) zet('You are <em>in</em>.', 'Welcome to News from the Void. A welcome letter is on its way to your inbox.', verder);
+      else fout();
+    }, function(){ zet('Something went <em>wrong</em>.', 'Please tap the link in the email again in a moment.'); });
+})();
+</script>
+</body></html>
