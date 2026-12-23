@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Foeshel</title><link rel="stylesheet" href="../stijl.css">
+</head><body><div class="w">
+<div class="k">News from the Void</div>
+<h1 id="t">On my <em>way</em>…</h1>
+<p id="p"><noscript>This link needs JavaScript. You can go to <a href="https://www.foeshel.com">foeshel.com</a> directly.</noscript></p>
+</div>
+<script>
+(function(){
+  var SCRIPT = 'https://script.google.com/macros/s/AKfycbw3mjRVZ1tMgSo-3yJUe6dy2BPkvvN6A77fDjMJZ68hSKrh7eYsHS-bA8dCXo3UpI03WA/exec';
+  var VERTROUWD = ['foeshel.com', 'instagram.com', 'tiktok.com'];
+  var q = new URLSearchParams(location.search);
+  var u = q.get('u') || '', v = q.get('v') || '', i = q.get('i') || '';
+  var doel;
+  try { doel = new URL(u); } catch (e) { doel = null; }
+  function zet(t, p){ document.getElementById('t').innerHTML = t; document.getElementById('p').innerHTML = p; }
+  if (!doel || (doel.protocol !== 'https:' && doel.protocol !== 'http:')) {
+    zet('Link not <em>found</em>.', 'Something is wrong with this link. Try <a href="https://www.foeshel.com">foeshel.com</a> instead.');
+    return;
+  }
+  var host = doel.hostname.toLowerCase();
+  var vertrouwd = VERTROUWD.some(function(d){ return host === d || host.slice(-(d.length + 1)) === '.' + d; });
+
+  // Klik doorgeven: alleen welke link, nooit wie.
+  var gemeld = Promise.resolve();
+  if (v && i !== '') {
+    try {
+      gemeld = fetch(SCRIPT, { method: 'POST', mode: 'no-cors', keepalive: true, credentials: 'omit',
+        body: JSON.stringify({ actie: 'klik', v: v, i: i }) }).catch(function(){});
+    } catch (e) {}
+  }
+  if (vertrouwd) {
+    Promise.race([gemeld, new Promise(function(r){ setTimeout(r, 700); })])
+      .then(function(){ location.replace(doel.href); });
+  } else {
+    var a = document.createElement('a');
+    a.href = doel.href; a.textContent = host; a.rel = 'noopener';
+    document.getElementById('t').innerHTML = 'Leaving <em>Foeshel</em>.';
+    var p = document.getElementById('p'); p.textContent = 'This link takes you to ';
+    p.appendChild(a); p.appendChild(document.createTextNode('.'));
+  }
+})();
+</script>
+</body></html>

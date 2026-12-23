@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Foeshel · Unsubscribe</title><link rel="stylesheet" href="../stijl.css">
+</head><body><div class="w">
+<div class="k">News from the Void</div>
+<h1 id="t">One moment…</h1>
+<p id="p"><noscript>This page needs JavaScript. Email <a href="mailto:foeshel.news@gmail.com">foeshel.news@gmail.com</a> and I will take you off the list myself.</noscript></p>
+<div id="extra"></div>
+<small>Foeshel · Kevin Lauryssen · Antwerp · BE 0511.969.562 · <a href="https://www.foeshel.com/privacy">Privacy</a></small>
+</div>
+<script>
+(function(){
+  var SCRIPT = 'https://script.google.com/macros/s/AKfycbw3mjRVZ1tMgSo-3yJUe6dy2BPkvvN6A77fDjMJZ68hSKrh7eYsHS-bA8dCXo3UpI03WA/exec';
+  var code = new URLSearchParams(location.search).get('c') || '';
+  var MAIL = '<a href="mailto:foeshel.news@gmail.com">foeshel.news@gmail.com</a>';
+  function zet(t, p, x){ document.getElementById('t').innerHTML = t; document.getElementById('p').innerHTML = p; document.getElementById('extra').innerHTML = x || ''; }
+  function fout(){ zet('Something went <em>wrong</em>.', 'Please try the link again, or email ' + MAIL + ' and I will take you off the list myself.'); }
+  function vraag(actie){
+    return fetch(SCRIPT, { method: 'POST', credentials: 'omit', body: JSON.stringify({ actie: actie, code: code }) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){ if (!r || !r.ok) throw new Error('niet ok'); });
+  }
+  if (!code || !/^[A-Za-z0-9]+$/.test(code)) {
+    zet('Link not <em>recognised</em>.', 'This unsubscribe link is incomplete. Email ' + MAIL + ' and I will take you off the list myself.');
+    return;
+  }
+  vraag('uit').then(function(){
+    zet('You are <em>unsubscribed</em>.',
+        'You will not receive any more newsletters from Foeshel.<br><i>Je bent uitgeschreven. Je krijgt geen nieuwsbrieven meer.</i>',
+        '<button id="b">Oops, sign me up again</button>');
+    document.getElementById('b').onclick = function(){
+      this.disabled = true;
+      vraag('terug').then(function(){ zet('Welcome <em>back</em>.', 'You are on the list again. See you in your inbox.'); }, fout);
+    };
+  }, fout);
+})();
+</script>
+</body></html>
